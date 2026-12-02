@@ -1,0 +1,177 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #182d34;
+  background: #f2f5f3;
+  --ink: #182d34;
+  --muted: #4f6466;
+  --teal: #096557;
+  --line: #c9d7d3;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+button, input { font: inherit; }
+
+.shell {
+  width: min(58rem, calc(100% - 3rem));
+  margin-inline: auto;
+}
+
+.page-header {
+  padding-block: clamp(2.25rem, 6vw, 4.25rem);
+  color: #fcfffd;
+  background: #153a3a;
+  border-bottom: 4px solid #55b8a3;
+}
+
+.program {
+  margin: 0 0 0.65rem;
+  color: #b9e7dc;
+  font-size: 0.9rem;
+  font-weight: 650;
+  line-height: 1.45;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.15rem, 6vw, 3.65rem);
+  font-weight: 730;
+  letter-spacing: -0.045em;
+  line-height: 1.04;
+}
+
+.catalog { padding-block: 1.9rem 3rem; }
+
+.catalog-controls {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.15rem;
+}
+
+.search-field { width: min(100%, 24rem); }
+
+.search-field label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 680;
+}
+
+.search-field input {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid #7f9590;
+  border-radius: 0.55rem;
+  background: #fff;
+  color: var(--ink);
+}
+
+.search-field input::placeholder { color: var(--muted); }
+
+.result-count {
+  align-self: end;
+  flex: none;
+  margin: 0 0 0.75rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.course-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 100%;
+  padding: clamp(1.1rem, 3vw, 1.45rem);
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  background: #fff;
+}
+
+.course-card[data-enrolled="true"] {
+  border-color: #559385;
+  background: #fafffc;
+}
+
+.course-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  width: 100%;
+  font-size: 0.9rem;
+}
+
+.course-code {
+  padding: 0.25rem 0.55rem;
+  border-radius: 0.35rem;
+  color: #184b43;
+  background: #e3f1ee;
+  font-weight: 710;
+}
+
+.course-units { color: var(--muted); }
+
+.course-card h2 {
+  margin: 0.85rem 0 1.15rem;
+  font-size: clamp(1.2rem, 2.7vw, 1.5rem);
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.enrollment-button {
+  min-height: 2.75rem;
+  max-width: 100%;
+  margin-top: auto;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid var(--teal);
+  border-radius: 0.5rem;
+  color: white;
+  background: var(--teal);
+  font-weight: 650;
+  line-height: 1.25;
+  cursor: pointer;
+}
+
+.enrollment-button:hover { background: #064e45; }
+
+.enrollment-button[aria-pressed="true"] {
+  color: #075044;
+  border-color: #61998d;
+  background: #e0f3eb;
+}
+
+.enrollment-button[aria-pressed="true"]:hover { background: #ceeae0; }
+
+:focus-visible {
+  outline: 3px solid #0b7565;
+  outline-offset: 3px;
+}
+
+.empty-message {
+  margin: 0;
+  padding: 1.25rem 1rem;
+  border: 1px dashed #859c97;
+  border-radius: 0.65rem;
+  color: var(--muted);
+}
+
+@media (max-width: 38rem) {
+  .shell { width: calc(100% - 2rem); }
+  .catalog-controls { display: block; }
+  .search-field { width: 100%; }
+  .result-count { margin: 0.65rem 0 0; }
+  .course-grid { grid-template-columns: minmax(0, 1fr); }
+  .enrollment-button { width: 100%; }
+}
